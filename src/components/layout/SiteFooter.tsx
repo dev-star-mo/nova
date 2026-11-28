@@ -3,8 +3,8 @@ import { Image } from "@/components/ui/Image";
 
 const PHONE = "+254 798 615 674";
 const EMAIL = "novadrivecarlink@gmail.com";
-const LOCATION = "Westlands, Mogotio Road 16, Suit 004";
-const MAPS_URL = "https://maps.app.goo.gl/3LmSSwmJiaqtEPkM6";
+const LOCATION = "Western Heights Building, Karuna Road, Westlands (Next to Sarit Centre)";
+const MAPS_URL = "https://maps.app.goo.gl/fxssPyq93frPtidi7?g_st=ac";
 
 export function SiteFooter() {
   return (

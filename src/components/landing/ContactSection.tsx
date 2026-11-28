@@ -18,8 +18,8 @@ const CONTACTS = [
   {
     icon: MapPin,
     label: "Location",
-    value: "Westlands, Mogotio Road 16, Suit 004",
-    href: "https://maps.app.goo.gl/3LmSSwmJiaqtEPkM6",
+    value: "Western Heights Building, Karuna Road, Westlands (Next to Sarit Centre)",
+    href: "https://maps.app.goo.gl/fxssPyq93frPtidi7?g_st=ac",
   },
 ];
 
