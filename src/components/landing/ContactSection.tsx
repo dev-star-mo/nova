@@ -18,7 +18,7 @@ const CONTACTS = [
   {
     icon: MapPin,
     label: "Location",
-    value: "Western Heights Building, Karuna Road, Westlands (Next to Sarit Centre)",
+    value: "Western Heights Building, Karuna Road, Westlands (Next to The Sarit Centre)",
     href: "https://maps.app.goo.gl/fxssPyq93frPtidi7?g_st=ac",
   },
 ];
