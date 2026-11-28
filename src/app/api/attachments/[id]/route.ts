@@ -1,8 +1,7 @@
-import { unlink } from "fs/promises";
-import path from "path";
 import { prisma } from "@/lib/server/db";
 import { fail, json, parseId, requireAdmin, type RouteCtx } from "@/lib/server/http";
-import { attachmentJson, UPLOAD_DIR } from "@/lib/server/attachments";
+import { attachmentJson } from "@/lib/server/attachments";
+import { destroyImage } from "@/lib/server/cloudinary";
 
 export async function GET(req: Request, ctx: RouteCtx) {
   const g = await requireAdmin(req);
@@ -22,9 +21,10 @@ export async function DELETE(req: Request, ctx: RouteCtx) {
   const row = await prisma.attachment.findUnique({ where: { id } });
   if (!row) return fail("Attachment not found.", 404);
 
-  await prisma.attachment.delete({ where: { id } });
-  if (row.fileName) {
-    await unlink(path.join(UPLOAD_DIR, path.basename(row.fileName))).catch(() => undefined);
+  // Remove from Cloudinary first so a failure doesn't orphan the image.
+  if (row.publicId && !(await destroyImage(row.publicId))) {
+    return fail("Could not delete the image from Cloudinary. Try again.", 502);
   }
+  await prisma.attachment.delete({ where: { id } });
   return json({ message: "Attachment deleted successfully." });
 }

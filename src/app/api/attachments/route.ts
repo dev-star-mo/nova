@@ -1,17 +1,7 @@
-import { randomUUID } from "crypto";
-import { mkdir, writeFile } from "fs/promises";
-import path from "path";
 import { prisma } from "@/lib/server/db";
-import { fail, json, requireAdmin } from "@/lib/server/http";
-import { attachmentJson, UPLOAD_DIR } from "@/lib/server/attachments";
-
-const MAX_BYTES = 5 * 1024 * 1024;
-const EXT: Record<string, string> = {
-  "image/jpeg": ".jpg",
-  "image/png": ".png",
-  "image/webp": ".webp",
-  "image/gif": ".gif",
-};
+import { fail, json, readJson, requireAdmin } from "@/lib/server/http";
+import { attachmentJson } from "@/lib/server/attachments";
+import { isCloudinaryUrl } from "@/lib/server/cloudinary";
 
 export async function GET(req: Request) {
   const g = await requireAdmin(req);
@@ -20,37 +10,26 @@ export async function GET(req: Request) {
   return json({ attachments: rows.map(attachmentJson) });
 }
 
+/** Records an image the browser already uploaded to Cloudinary. */
 export async function POST(req: Request) {
   const g = await requireAdmin(req);
   if (g.error) return g.error;
 
-  let form: FormData;
-  try {
-    form = await req.formData();
-  } catch {
-    return fail("Send the file as multipart/form-data.", 422);
-  }
-  const file = form.get("file");
-  if (!(file instanceof File)) return fail("The file field is required.", 422);
-  const ext = EXT[file.type];
-  if (!ext) return fail("Only JPEG, PNG, WebP or GIF images are allowed.", 422);
-  if (file.size > MAX_BYTES) return fail("The file must not be larger than 5MB.", 422);
+  const b = await readJson(req);
+  if (typeof b.public_id !== "string" || !b.public_id.trim()) return fail("public_id is required.", 422);
+  if (!isCloudinaryUrl(b.secure_url)) return fail("The image must be uploaded through Cloudinary.", 422);
 
-  const stored = `${randomUUID()}${ext}`;
-  await mkdir(UPLOAD_DIR, { recursive: true });
-  await writeFile(path.join(UPLOAD_DIR, stored), Buffer.from(await file.arrayBuffer()));
-
-  const type = form.get("attachable_type");
-  const attachableId = form.get("attachable_id");
+  const attachableId = b.attachable_id != null ? String(b.attachable_id) : null;
   const row = await prisma.attachment.create({
     data: {
-      name: typeof form.get("name") === "string" ? (form.get("name") as string) : file.name,
-      fileName: stored,
-      mimeType: file.type,
-      url: `/api/uploads/${stored}`,
-      size: file.size,
-      attachableType: typeof type === "string" && type ? type : null,
-      attachableId: typeof attachableId === "string" && attachableId ? attachableId : null,
+      name: typeof b.name === "string" ? b.name : null,
+      fileName: typeof b.file_name === "string" ? b.file_name : null,
+      mimeType: typeof b.mime_type === "string" ? b.mime_type : null,
+      url: b.secure_url,
+      publicId: b.public_id,
+      size: typeof b.size === "number" ? Math.round(b.size) : null,
+      attachableType: typeof b.attachable_type === "string" ? b.attachable_type : null,
+      attachableId,
     },
   });
   return json({ message: "Attachment created successfully.", attachment: attachmentJson(row) }, 201);

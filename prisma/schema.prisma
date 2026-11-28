@@ -67,6 +67,7 @@ model Attachment {
   fileName       String?  @map("file_name")
   mimeType       String?  @map("mime_type")
   url            String
+  publicId       String?  @map("public_id")
   size           Int?
   attachableType String?  @map("attachable_type")
   attachableId   String?  @map("attachable_id")

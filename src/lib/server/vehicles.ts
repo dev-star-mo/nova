@@ -92,7 +92,14 @@ export function parseVehicleBody(b: Record<string, unknown>): Parsed {
   }
   if (typeof b.units !== "number" || b.units < 0) return { error: fail("units must be a number.", 422) };
 
+  const cloud = process.env.CLOUDINARY_CLOUD_NAME;
+  const imageOk = (u: unknown) =>
+    u === undefined || u === "" || (typeof u === "string" && !!cloud && u.startsWith(`https://res.cloudinary.com/${cloud}/`));
+
   const fi = b.featured_image && typeof b.featured_image === "object" ? (b.featured_image as Record<string, unknown>) : {};
+  if (!imageOk(fi.thumbnail_url) || !imageOk(fi.original_image_url)) {
+    return { error: fail("Images must be uploaded through Cloudinary.", 422) };
+  }
   const hasFi = typeof fi.thumbnail_url === "string" || typeof fi.original_image_url === "string";
 
   const data: Record<string, unknown> = {

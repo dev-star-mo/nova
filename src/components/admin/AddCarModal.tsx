@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import { CldUploadWidget } from "next-cloudinary";
+import { cloudinarySigner } from "@/components/admin/CloudinaryUploadButton";
 import { CAR_CATEGORIES } from "@/types/database";
 import { createVehicle } from "@/lib/auth/laravel-client";
 import type { Car } from "@/types/database";
@@ -203,14 +206,37 @@ export function AddCarModal({ onClose, onAdded }: Props) {
           <Field label="Active listing">
             <Toggle checked={form.is_active} onChange={(v) => set("is_active", v)} />
           </Field>
-          <Field label="Featured image id">
-            <input type="number" className={inp} value={form.featured_image_id} onChange={(e) => set("featured_image_id", e.target.value)} placeholder="e.g. 1" />
-          </Field>
-          <Field label="Featured image URL" className="col-span-2">
-            <input className={inp} value={form.image_url} onChange={(e) => set("image_url", e.target.value)} placeholder="https://..." />
-          </Field>
-          <Field label="Original image URL" className="col-span-2">
-            <input className={inp} value={form.original_image_url} onChange={(e) => set("original_image_url", e.target.value)} placeholder="https://..." />
+          <Field label="Car photo" className="col-span-2">
+            <CldUploadWidget
+              options={{
+                uploadSignature: cloudinarySigner as never,
+                multiple: false,
+                maxFiles: 1,
+                folder: "nova/vehicles",
+                sources: ["local", "url", "camera"],
+                clientAllowedFormats: ["jpg", "jpeg", "png", "webp"],
+                maxFileSize: 5_000_000,
+              }}
+              onSuccess={(result) => {
+                const info = result?.info;
+                if (!info || typeof info === "string") return;
+                const original = info.secure_url;
+                // Resized copy for cards/lists, built from the same Cloudinary asset.
+                const thumb = original.replace("/upload/", "/upload/c_fill,w_600,h_400,q_auto,f_auto/");
+                setForm((f) => ({ ...f, original_image_url: original, image_url: thumb }));
+              }}
+            >
+              {({ open }) => (
+                <div className="flex items-center gap-3">
+                  <button type="button" onClick={() => open()} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-ink hover:bg-slate-50">
+                    {form.original_image_url ? "Replace photo" : "Upload photo"}
+                  </button>
+                  {form.image_url && (
+                    <Image src={form.image_url} alt="Car preview" width={96} height={64} className="h-16 w-24 rounded-lg object-cover" unoptimized />
+                  )}
+                </div>
+              )}
+            </CldUploadWidget>
           </Field>
           <Field label="Description" className="col-span-2">
             <textarea className={inp} rows={3} value={form.description} onChange={(e) => set("description", e.target.value)} />

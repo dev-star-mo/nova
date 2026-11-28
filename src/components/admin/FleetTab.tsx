@@ -23,6 +23,7 @@ import type { Car } from "@/types/database";
 import { CAR_CATEGORIES } from "@/types/database";
 import { updateVehicle, fetchVehicle, deleteVehicle, activateVehicle, deactivateVehicle, createAttachment, fetchAttachment, deleteAttachment, fetchAttachmentsIndex } from "@/lib/auth/laravel-client";
 import type { Attachment } from "@/types/attachment";
+import { CloudinaryUploadButton, type CloudinaryUpload } from "@/components/admin/CloudinaryUploadButton";
 import { useUserSession } from "@/components/providers/user-session-provider";
 
 type Props = { initialCars: Car[]; onAddCar: () => void };
@@ -244,22 +245,11 @@ export function FleetTab({ initialCars, onAddCar }: Props) {
     setCars((prev) => prev.filter((c) => c.id !== id));
   };
 
-  const uploadImage = (id: string) => {
-    const input = document.createElement("input");
-    input.type = "file";
-    input.accept = "image/jpeg,image/png,image/webp,image/gif";
-    input.onchange = () => {
-      const file = input.files?.[0];
-      if (file) void sendImage(id, file);
-    };
-    input.click();
-  };
-
-  const sendImage = async (id: string, file: File) => {
+  const sendImage = async (id: string, upload: CloudinaryUpload) => {
     setUploading(id);
     setErr(null);
 
-    const result = await createAttachment(file, { type: "Vehicle", id });
+    const result = await createAttachment(upload, { type: "Vehicle", id });
     setUploading(null);
 
     if (!result.ok) { setErr(result.error); return; }
@@ -639,14 +629,13 @@ export function FleetTab({ initialCars, onAddCar }: Props) {
                             </div>
                           ))}
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => void uploadImage(car.id)}
+                        <CloudinaryUploadButton
+                          onUploaded={(u) => void sendImage(car.id, u)}
                           disabled={uploading === car.id}
                           className="mt-2 w-full rounded-xl border border-dashed border-slate-200 py-2 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:border-brand-600 hover:text-brand-600 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                         >
                           <Upload className="h-3 w-3" /> Upload New Image
-                        </button>
+                        </CloudinaryUploadButton>
                       </div>
                     )}
 
@@ -759,13 +748,14 @@ export function FleetTab({ initialCars, onAddCar }: Props) {
                         >
                           <RefreshCw className={`h-4 w-4 ${refreshing === car.id ? "animate-spin" : ""}`} />
                         </button>
-                        <button
-                          onClick={() => void uploadImage(car.id)}
+                        <CloudinaryUploadButton
+                          onUploaded={(u) => void sendImage(car.id, u)}
                           disabled={uploading === car.id}
+                          title="Upload image"
                           className="h-11 w-11 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-onyx-950 hover:text-brand-600 transition-all border border-slate-100 disabled:opacity-50"
                         >
                           <Upload className="h-4 w-4" />
-                        </button>
+                        </CloudinaryUploadButton>
                         <button
                           onClick={() => void deleteCar(car.id)}
                           disabled={deleting === car.id}

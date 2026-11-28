@@ -1361,9 +1361,9 @@ export type CreateAttachmentPayload = {
   name?: string;
 };
 
-/** Create an attachment (`POST /attachments`, multipart/form-data). */
+/** Record a Cloudinary-uploaded image (`POST /attachments`, JSON). */
 export async function createAttachment(
-  file: File,
+  upload: { public_id: string; secure_url: string; bytes: number; format: string; original_filename: string },
   attachable?: { type: string; id: string }
 ): Promise<
   { ok: true; message: string; attachment: Attachment } | { ok: false; error: string }
@@ -1376,15 +1376,18 @@ export async function createAttachment(
   }
 
   try {
-    const form = new FormData();
-    form.append("file", file);
-    if (attachable) {
-      form.append("attachable_type", attachable.type);
-      form.append("attachable_id", attachable.id);
-    }
     const res = await apiRequest("/attachments", {
       method: "POST",
-      body: form,
+      body: JSON.stringify({
+        public_id: upload.public_id,
+        secure_url: upload.secure_url,
+        name: upload.original_filename,
+        file_name: `${upload.original_filename}.${upload.format}`,
+        mime_type: `image/${upload.format}`,
+        size: upload.bytes,
+        attachable_type: attachable?.type ?? null,
+        attachable_id: attachable?.id ?? null,
+      }),
     });
 
     const data = (await res.json().catch(() => ({}))) as {

@@ -1,7 +1,5 @@
-import path from "path";
 import type { Attachment } from "@prisma/client";
-
-export const UPLOAD_DIR = path.join(process.cwd(), "uploads");
+import { thumbnailUrl } from "@/lib/server/cloudinary";
 
 export function attachmentJson(a: Attachment) {
   return {
@@ -10,7 +8,7 @@ export function attachmentJson(a: Attachment) {
     file_name: a.fileName,
     mime_type: a.mimeType,
     url: a.url,
-    thumbnail_url: a.url,
+    thumbnail_url: thumbnailUrl(a.url),
     original_image_url: a.url,
     size: a.size,
     attachable_type: a.attachableType,
