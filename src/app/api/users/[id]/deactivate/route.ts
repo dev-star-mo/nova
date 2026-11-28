@@ -1,6 +1,7 @@
+import { safe } from "@/lib/server/http";
 import { userAction } from "@/lib/server/user-actions";
 
-export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }> }) {
+export const PATCH = safe(async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
   return userAction(req, ctx, {
     data: { isActive: false },
     message: "User deactivated successfully.",
@@ -11,4 +12,4 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
           ? "A super admin cannot be deactivated."
           : null,
   });
-}
+});

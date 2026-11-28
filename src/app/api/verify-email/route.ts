@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/server/db";
-import { fail, json, readJson } from "@/lib/server/http";
+import { fail, json, readJson, safe } from "@/lib/server/http";
 
-export async function POST(req: Request) {
+export const POST = safe(async (req: Request) => {
   const b = await readJson(req);
   const token = typeof b.token === "string" ? b.token : "";
   const user = token ? await prisma.user.findUnique({ where: { verificationToken: token } }) : null;
@@ -12,4 +12,4 @@ export async function POST(req: Request) {
     data: { emailVerifiedAt: new Date(), verificationToken: null },
   });
   return json({ message: "Email verified successfully. You can now log in." });
-}
+});

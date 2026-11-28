@@ -111,3 +111,37 @@ export function authUserJson(u: User) {
 export function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 }
+
+// ─── Error handling ───────────────────────────────────────────────────────────
+
+/** Describe an error without leaking stack traces. Includes Prisma error codes. */
+function describeError(err: unknown): string {
+  if (err instanceof Error) {
+    const code = (err as { code?: string }).code;
+    const firstLine = err.message.trim().split("\n").filter(Boolean).slice(-1)[0] ?? err.message;
+    return `${err.name}${code ? ` [${code}]` : ""}: ${firstLine}`;
+  }
+  return String(err);
+}
+
+/**
+ * Wraps a route handler so an unexpected exception is logged (visible in Netlify function logs)
+ * and returned as JSON `{ message }` instead of an empty 500.
+ * Details are only included in the response when EXPOSE_ERRORS=true.
+ */
+export function safe<A extends unknown[]>(handler: (...args: A) => Promise<Response>) {
+  return async (...args: A): Promise<Response> => {
+    try {
+      return await handler(...args);
+    } catch (err) {
+      const detail = describeError(err);
+      const req = args[0] instanceof Request ? args[0] : null;
+      console.error(`[api-error] ${req ? `${req.method} ${new URL(req.url).pathname}` : ""} ${detail}`, err);
+      const expose = process.env.EXPOSE_ERRORS === "true" || process.env.NODE_ENV !== "production";
+      return NextResponse.json(
+        { message: expose ? `Server error — ${detail}` : "Something went wrong on the server. Please try again." },
+        { status: 500 }
+      );
+    }
+  };
+}

@@ -1,9 +1,9 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/server/db";
-import { fail, json, readJson } from "@/lib/server/http";
+import { fail, json, readJson, safe } from "@/lib/server/http";
 import { hashToken, normalizeEmail } from "@/lib/server/auth";
 
-export async function POST(req: Request) {
+export const POST = safe(async (req: Request) => {
   const b = await readJson(req);
   const email = normalizeEmail(b.email);
   const token = typeof b.token === "string" ? b.token : "";
@@ -34,4 +34,4 @@ export async function POST(req: Request) {
     },
   });
   return json({ message: "Password reset successfully. You can now log in." });
-}
+});

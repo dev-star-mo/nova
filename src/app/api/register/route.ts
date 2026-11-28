@@ -1,9 +1,9 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/server/db";
-import { authUserJson, fail, json, readJson } from "@/lib/server/http";
+import { authUserJson, fail, json, readJson, safe } from "@/lib/server/http";
 import { newToken, normalizeEmail, sendVerificationEmail, validEmail } from "@/lib/server/auth";
 
-export async function POST(req: Request) {
+export const POST = safe(async (req: Request) => {
   const b = await readJson(req);
   const name = typeof b.name === "string" ? b.name.trim() : "";
   const email = normalizeEmail(b.email);
@@ -30,4 +30,4 @@ export async function POST(req: Request) {
   await sendVerificationEmail(user, token);
 
   return json({ message: "Registration successful. Please verify your email.", user: authUserJson(user) }, 201);
-}
+});

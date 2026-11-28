@@ -1,8 +1,8 @@
 import { createHash } from "crypto";
-import { fail, json, readJson, requireAdmin } from "@/lib/server/http";
+import { fail, json, readJson, requireAdmin, safe } from "@/lib/server/http";
 
 /** Signs Cloudinary upload params so only logged-in admins can upload (used by CldUploadWidget). */
-export async function POST(req: Request) {
+export const POST = safe(async (req: Request) => {
   const g = await requireAdmin(req);
   if (g.error) return g.error;
 
@@ -21,4 +21,4 @@ export async function POST(req: Request) {
 
   const signature = createHash("sha1").update(toSign + secret).digest("hex");
   return json({ signature });
-}
+});

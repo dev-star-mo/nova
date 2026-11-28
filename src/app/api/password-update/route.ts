@@ -1,8 +1,8 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/server/db";
-import { fail, json, readJson, requireUser } from "@/lib/server/http";
+import { fail, json, readJson, requireUser, safe } from "@/lib/server/http";
 
-export async function POST(req: Request) {
+export const POST = safe(async (req: Request) => {
   const g = await requireUser(req);
   if (g.error) return g.error;
 
@@ -16,4 +16,4 @@ export async function POST(req: Request) {
 
   await prisma.user.update({ where: { id: g.user.id }, data: { passwordHash: await bcrypt.hash(password, 10) } });
   return json({ message: "Password updated successfully." });
-}
+});

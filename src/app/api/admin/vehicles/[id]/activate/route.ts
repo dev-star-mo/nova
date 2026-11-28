@@ -1,5 +1,6 @@
+import { safe } from "@/lib/server/http";
 import { toggleVehicle } from "@/lib/server/vehicle-toggle";
 
-export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }> }) {
+export const PATCH = safe(async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
   return toggleVehicle(req, ctx, true);
-}
+});

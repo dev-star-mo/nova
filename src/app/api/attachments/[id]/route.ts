@@ -1,9 +1,9 @@
 import { prisma } from "@/lib/server/db";
-import { fail, json, parseId, requireAdmin, type RouteCtx } from "@/lib/server/http";
+import { fail, json, parseId, requireAdmin, type RouteCtx, safe } from "@/lib/server/http";
 import { attachmentJson } from "@/lib/server/attachments";
 import { destroyImage } from "@/lib/server/cloudinary";
 
-export async function GET(req: Request, ctx: RouteCtx) {
+export const GET = safe(async (req: Request, ctx: RouteCtx) => {
   const g = await requireAdmin(req);
   if (g.error) return g.error;
   const id = parseId((await ctx.params).id);
@@ -11,9 +11,9 @@ export async function GET(req: Request, ctx: RouteCtx) {
   const row = await prisma.attachment.findUnique({ where: { id } });
   if (!row) return fail("Attachment not found.", 404);
   return json({ attachment: attachmentJson(row) });
-}
+});
 
-export async function DELETE(req: Request, ctx: RouteCtx) {
+export const DELETE = safe(async (req: Request, ctx: RouteCtx) => {
   const g = await requireAdmin(req);
   if (g.error) return g.error;
   const id = parseId((await ctx.params).id);
@@ -27,4 +27,4 @@ export async function DELETE(req: Request, ctx: RouteCtx) {
   }
   await prisma.attachment.delete({ where: { id } });
   return json({ message: "Attachment deleted successfully." });
-}
+});

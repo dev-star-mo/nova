@@ -1,16 +1,16 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/server/db";
-import { fail, json, readJson, requireAdmin, userJson } from "@/lib/server/http";
+import { fail, json, readJson, requireAdmin, userJson, safe } from "@/lib/server/http";
 import { newToken, normalizeEmail, sendVerificationEmail, validEmail } from "@/lib/server/auth";
 
-export async function GET(req: Request) {
+export const GET = safe(async (req: Request) => {
   const g = await requireAdmin(req);
   if (g.error) return g.error;
   const users = await prisma.user.findMany({ orderBy: { createdAt: "desc" } });
   return json({ users: users.map(userJson) });
-}
+});
 
-export async function POST(req: Request) {
+export const POST = safe(async (req: Request) => {
   const g = await requireAdmin(req);
   if (g.error) return g.error;
 
@@ -33,4 +33,4 @@ export async function POST(req: Request) {
   });
   await sendVerificationEmail(user, token);
   return json({ message: "User created successfully.", user: userJson(user) }, 201);
-}
+});

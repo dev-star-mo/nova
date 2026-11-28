@@ -1,17 +1,17 @@
 import { prisma } from "@/lib/server/db";
-import { fail, json, readJson, requireAdmin } from "@/lib/server/http";
+import { fail, json, readJson, requireAdmin, safe } from "@/lib/server/http";
 import { attachmentJson } from "@/lib/server/attachments";
 import { isCloudinaryUrl } from "@/lib/server/cloudinary";
 
-export async function GET(req: Request) {
+export const GET = safe(async (req: Request) => {
   const g = await requireAdmin(req);
   if (g.error) return g.error;
   const rows = await prisma.attachment.findMany({ orderBy: { id: "desc" } });
   return json({ attachments: rows.map(attachmentJson) });
-}
+});
 
 /** Records an image the browser already uploaded to Cloudinary. */
-export async function POST(req: Request) {
+export const POST = safe(async (req: Request) => {
   const g = await requireAdmin(req);
   if (g.error) return g.error;
 
@@ -33,4 +33,4 @@ export async function POST(req: Request) {
     },
   });
   return json({ message: "Attachment created successfully.", attachment: attachmentJson(row) }, 201);
-}
+});

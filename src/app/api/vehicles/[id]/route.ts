@@ -1,16 +1,16 @@
 import { prisma } from "@/lib/server/db";
-import { fail, json, parseId, readJson, requireAdmin, type RouteCtx } from "@/lib/server/http";
+import { fail, json, parseId, readJson, requireAdmin, type RouteCtx, safe } from "@/lib/server/http";
 import { parseVehicleBody, vehicleJson } from "@/lib/server/vehicles";
 
-export async function GET(_req: Request, ctx: RouteCtx) {
+export const GET = safe(async (_req: Request, ctx: RouteCtx) => {
   const id = parseId((await ctx.params).id);
   if (id == null) return fail("Vehicle not found.", 404);
   const vehicle = await prisma.vehicle.findUnique({ where: { id } });
   if (!vehicle) return fail("Vehicle not found.", 404);
   return json({ vehicle: vehicleJson(vehicle) });
-}
+});
 
-export async function PUT(req: Request, ctx: RouteCtx) {
+export const PUT = safe(async (req: Request, ctx: RouteCtx) => {
   const g = await requireAdmin(req);
   if (g.error) return g.error;
   const id = parseId((await ctx.params).id);
@@ -26,9 +26,9 @@ export async function PUT(req: Request, ctx: RouteCtx) {
 
   const vehicle = await prisma.vehicle.update({ where: { id }, data: parsed.data as never });
   return json({ message: "Vehicle updated successfully.", vehicle: vehicleJson(vehicle) });
-}
+});
 
-export async function DELETE(req: Request, ctx: RouteCtx) {
+export const DELETE = safe(async (req: Request, ctx: RouteCtx) => {
   const g = await requireAdmin(req);
   if (g.error) return g.error;
   const id = parseId((await ctx.params).id);
@@ -37,4 +37,4 @@ export async function DELETE(req: Request, ctx: RouteCtx) {
 
   await prisma.vehicle.delete({ where: { id } });
   return json({ message: "Vehicle deleted successfully." });
-}
+});

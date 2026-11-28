@@ -1,8 +1,8 @@
 import { prisma } from "@/lib/server/db";
-import { fail, json, readJson } from "@/lib/server/http";
+import { fail, json, readJson, safe } from "@/lib/server/http";
 import { hashToken, normalizeEmail } from "@/lib/server/auth";
 
-export async function POST(req: Request) {
+export const POST = safe(async (req: Request) => {
   const b = await readJson(req);
   const email = normalizeEmail(b.email);
   const token = typeof b.token === "string" ? b.token : "";
@@ -19,4 +19,4 @@ export async function POST(req: Request) {
   }
   await prisma.user.update({ where: { id: user.id }, data: { resetTokenVerified: true } });
   return json({ message: "Token is valid." });
-}
+});

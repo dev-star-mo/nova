@@ -1,8 +1,8 @@
 import { prisma } from "@/lib/server/db";
-import { json, readJson } from "@/lib/server/http";
+import { json, readJson, safe } from "@/lib/server/http";
 import { newToken, normalizeEmail, sendVerificationEmail } from "@/lib/server/auth";
 
-export async function POST(req: Request) {
+export const POST = safe(async (req: Request) => {
   const b = await readJson(req);
   const email = normalizeEmail(b.email);
   const user = email ? await prisma.user.findUnique({ where: { email } }) : null;
@@ -14,4 +14,4 @@ export async function POST(req: Request) {
   }
   // Same response either way so accounts can't be enumerated.
   return json({ message: "If that account exists and is unverified, a new verification link has been sent." });
-}
+});

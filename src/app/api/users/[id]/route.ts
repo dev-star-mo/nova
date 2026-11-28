@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/server/db";
-import { fail, json, parseId, readJson, requireAdmin, requireUser, userJson, type RouteCtx } from "@/lib/server/http";
+import { fail, json, parseId, readJson, requireAdmin, requireUser, userJson, type RouteCtx, safe } from "@/lib/server/http";
 
-export async function GET(req: Request, ctx: RouteCtx) {
+export const GET = safe(async (req: Request, ctx: RouteCtx) => {
   const g = await requireUser(req);
   if (g.error) return g.error;
   const id = parseId((await ctx.params).id);
@@ -12,9 +12,9 @@ export async function GET(req: Request, ctx: RouteCtx) {
   const user = await prisma.user.findUnique({ where: { id } });
   if (!user) return fail("User not found.", 404);
   return json({ user: userJson(user) });
-}
+});
 
-export async function PUT(req: Request, ctx: RouteCtx) {
+export const PUT = safe(async (req: Request, ctx: RouteCtx) => {
   const g = await requireUser(req);
   if (g.error) return g.error;
   const id = parseId((await ctx.params).id);
@@ -30,9 +30,9 @@ export async function PUT(req: Request, ctx: RouteCtx) {
   if (!exists) return fail("User not found.", 404);
   const user = await prisma.user.update({ where: { id }, data: { name, phoneNumber: phone || null } });
   return json({ message: "User updated successfully.", user: userJson(user) });
-}
+});
 
-export async function DELETE(req: Request, ctx: RouteCtx) {
+export const DELETE = safe(async (req: Request, ctx: RouteCtx) => {
   const g = await requireAdmin(req);
   if (g.error) return g.error;
   const id = parseId((await ctx.params).id);
@@ -46,4 +46,4 @@ export async function DELETE(req: Request, ctx: RouteCtx) {
 
   await prisma.user.delete({ where: { id } });
   return json({ message: "User deleted successfully." });
-}
+});

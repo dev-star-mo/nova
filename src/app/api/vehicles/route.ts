@@ -1,8 +1,8 @@
 import { prisma } from "@/lib/server/db";
-import { currentUser, fail, json, readJson, requireAdmin } from "@/lib/server/http";
+import { currentUser, fail, json, readJson, requireAdmin, safe } from "@/lib/server/http";
 import { parseVehicleBody, vehicleJson, vehiclePublicJson } from "@/lib/server/vehicles";
 
-export async function GET(req: Request) {
+export const GET = safe(async (req: Request) => {
   // Public sees active vehicles only; admins also see deactivated ones so they can re-enable them.
   const viewer = await currentUser(req);
   const isAdmin = viewer?.role === "admin" || viewer?.role === "superadmin";
@@ -21,9 +21,9 @@ export async function GET(req: Request) {
     byVehicle.set(a.attachableId ?? "", list);
   }
   return json({ vehicles: vehicles.map((v) => vehiclePublicJson(v, byVehicle.get(String(v.id)) ?? [])) });
-}
+});
 
-export async function POST(req: Request) {
+export const POST = safe(async (req: Request) => {
   const g = await requireAdmin(req);
   if (g.error) return g.error;
 
@@ -35,4 +35,4 @@ export async function POST(req: Request) {
 
   const vehicle = await prisma.vehicle.create({ data: parsed.data as never });
   return json({ message: "Vehicle created successfully.", vehicle: vehicleJson(vehicle, true) }, 201);
-}
+});
