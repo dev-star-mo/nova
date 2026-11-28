@@ -101,7 +101,7 @@ async function authJsonFetchWithRefresh(
 export async function tryRestoreAccessTokenFromRefresh(): Promise<boolean> {
   if (getAccessToken()) return true;
 
-  const refreshPath = import.meta.env.VITE_LARAVEL_REFRESH_PATH;
+  const refreshPath = process.env.NEXT_PUBLIC_LARAVEL_REFRESH_PATH;
   if (!LARAVEL_API_BASE || !refreshPath) return false;
 
   try {
@@ -172,7 +172,7 @@ export async function loginUser(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -227,7 +227,7 @@ export async function fetchCurrentUser(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -274,7 +274,7 @@ export async function verifyEmail(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -312,7 +312,7 @@ export async function resendVerificationEmail(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -357,7 +357,7 @@ export async function updatePassword(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -399,7 +399,7 @@ export async function generateForgotPasswordToken(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -438,7 +438,7 @@ export async function verifyForgotPasswordToken(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -486,7 +486,7 @@ export async function resetForgotPassword(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -527,7 +527,7 @@ export async function logoutUser(): Promise<{ ok: true; message: string } | { ok
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -570,7 +570,7 @@ export async function registerUser(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -622,7 +622,7 @@ export async function fetchGoogleRedirect(): Promise<
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -668,7 +668,7 @@ export async function exchangeGoogleAuthCode(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -766,7 +766,7 @@ export async function fetchUser(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -818,7 +818,7 @@ export async function updateUser(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -868,7 +868,7 @@ export async function deleteUser(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -906,7 +906,7 @@ export async function activateUser(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -952,7 +952,7 @@ export async function deactivateUser(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -998,7 +998,7 @@ export async function makeUserAdmin(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -1049,7 +1049,7 @@ export async function demoteUserAdmin(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -1100,7 +1100,7 @@ export async function createUser(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -1150,7 +1150,7 @@ export async function fetchSuperAdminsList(): Promise<
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -1203,7 +1203,7 @@ export async function fetchAdminsList(): Promise<
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -1277,7 +1277,7 @@ export async function fetchUsersIndex(): Promise<
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -1361,21 +1361,30 @@ export type CreateAttachmentPayload = {
   name?: string;
 };
 
-/** Create an attachment (`POST /attachments`). No headers, no body. */
-export async function createAttachment(): Promise<
+/** Create an attachment (`POST /attachments`, multipart/form-data). */
+export async function createAttachment(
+  file: File,
+  attachable?: { type: string; id: string }
+): Promise<
   { ok: true; message: string; attachment: Attachment } | { ok: false; error: string }
 > {
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
   try {
+    const form = new FormData();
+    form.append("file", file);
+    if (attachable) {
+      form.append("attachable_type", attachable.type);
+      form.append("attachable_id", attachable.id);
+    }
     const res = await apiRequest("/attachments", {
       method: "POST",
-      accept: false,
+      body: form,
     });
 
     const data = (await res.json().catch(() => ({}))) as {
@@ -1414,7 +1423,7 @@ export async function fetchAttachment(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -1460,7 +1469,7 @@ export async function deleteAttachment(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -1526,7 +1535,7 @@ export async function fetchAttachmentsIndex(): Promise<
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -1737,7 +1746,7 @@ export async function createVehicle(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -1905,7 +1914,7 @@ export async function updateVehicle(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -1978,7 +1987,7 @@ export async function activateVehicle(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -2024,7 +2033,7 @@ export async function deactivateVehicle(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -2071,7 +2080,7 @@ export async function deleteVehicle(
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -2131,13 +2140,12 @@ export async function deleteVehicle(
 
 /** Show one vehicle (`GET /vehicles/:id`). Header is only Content-Type. The body uses the same keys as update. */
 export async function fetchVehicle(
-  id: string,
-  payload: UpdateVehiclePayload
+  id: string
 ): Promise<{ ok: true; vehicle: ShownVehicle } | { ok: false; error: string }> {
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 
@@ -2145,33 +2153,6 @@ export async function fetchVehicle(
     const res = await apiRequest(`/vehicles/${encodeURIComponent(id)}`, {
       method: "GET",
       accept: false,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: payload.name,
-        slug: payload.slug,
-        make: payload.make,
-        model: payload.model,
-        category: payload.category,
-        transmission: payload.transmission,
-        fuel_type: payload.fuel_type,
-        seats: payload.seats,
-        engine: payload.engine,
-        max_speed: payload.max_speed,
-        location: payload.location,
-        insurance: payload.insurance,
-        keyless_entry: payload.keyless_entry,
-        gps: payload.gps,
-        rear_camera: payload.rear_camera,
-        description: payload.description,
-        daily_rate_per_day: payload.daily_rate_per_day,
-        weekly_rate_per_day: payload.weekly_rate_per_day,
-        monthly_rate_per_day: payload.monthly_rate_per_day,
-        featured_image: payload.featured_image,
-        gallery: payload.gallery,
-        units: payload.units,
-        available: payload.available,
-        is_active: payload.is_active,
-      }),
     });
 
     const data = (await res.json().catch(() => ({}))) as {
@@ -2262,7 +2243,7 @@ export async function fetchVehiclesIndex(): Promise<
   if (!LARAVEL_API_BASE) {
     return {
       ok: false,
-      error: "API URL is not configured. Set VITE_API_URL.",
+      error: "API URL is not configured. Set NEXT_PUBLIC_API_URL.",
     };
   }
 

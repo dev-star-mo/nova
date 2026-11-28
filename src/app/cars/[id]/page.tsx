@@ -1,38 +1,15 @@
+"use client";
+
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { CarDetailActions } from "@/components/cars/CarDetailActions";
 import { CarImageGallery } from "@/components/cars/CarImageGallery";
-import { fetchVehicle, type ShownVehicle, type UpdateVehiclePayload } from "@/lib/auth/laravel-client";
-
-const SHOW_BODY: UpdateVehiclePayload = {
-  name: "",
-  slug: "",
-  make: "",
-  model: "",
-  category: "",
-  transmission: "",
-  fuel_type: "",
-  seats: 0,
-  engine: null,
-  max_speed: null,
-  location: "",
-  insurance: "",
-  keyless_entry: false,
-  gps: false,
-  rear_camera: false,
-  description: "",
-  daily_rate_per_day: 0,
-  weekly_rate_per_day: null,
-  monthly_rate_per_day: null,
-  featured_image: {},
-  gallery: [],
-  units: 0,
-  available: false,
-  is_active: false,
-};
+import { fetchVehicle, type ShownVehicle } from "@/lib/auth/laravel-client";
 
 export default function CarDetailPage() {
-  const { id } = useParams();
+  const params = useParams<{ id: string }>();
+  const id = params.id;
   const [vehicle, setVehicle] = useState<ShownVehicle | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -44,7 +21,7 @@ export default function CarDetailPage() {
       return;
     }
     let cancelled = false;
-    void fetchVehicle(id, SHOW_BODY).then((result) => {
+    void fetchVehicle(id).then((result) => {
       if (cancelled) return;
       if (!result.ok) {
         setVehicle(null);
@@ -62,7 +39,7 @@ export default function CarDetailPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <Link to="/cars" className="text-sm font-medium text-brand-600 hover:underline">
+      <Link href="/cars" className="text-sm font-medium text-brand-600 hover:underline">
         ← Back to fleet
       </Link>
       {loading ? <p className="mt-6 text-slate-600">Loading vehicle…</p> : null}

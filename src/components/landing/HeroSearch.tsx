@@ -1,6 +1,6 @@
 "use client";
 
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Search } from "lucide-react";
@@ -8,7 +8,7 @@ import { useUserSession } from "@/components/providers/user-session-provider";
 import { useAppUI } from "@/components/providers/app-ui-provider";
 
 export function HeroSearch() {
-  const navigate = useNavigate();
+  const router = useRouter();
   const { user } = useUserSession();
   const { openBooking, openAuth } = useAppUI();
   const [name, setName] = useState("");
@@ -16,7 +16,7 @@ export function HeroSearch() {
   const search = () => {
     const q = new URLSearchParams();
     if (name) q.set("name", name);
-    navigate(`/cars?${q.toString()}`);
+    router.push(`/cars?${q.toString()}`);
   };
 
   const book = () => {

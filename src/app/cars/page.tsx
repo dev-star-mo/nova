@@ -1,11 +1,13 @@
-import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+"use client";
+
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { CarListing } from "@/components/cars/CarListing";
 import { fetchVehiclesIndex } from "@/lib/auth/laravel-client";
 import type { Car } from "@/types/database";
 
-export default function CarsPage() {
-  const [params] = useSearchParams();
+function CarsContent() {
+  const params = useSearchParams();
   const [cars, setCars] = useState<Car[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -34,5 +36,13 @@ export default function CarsPage() {
       initialFrom={params.get("from") ?? ""}
       initialTo={params.get("to") ?? ""}
     />
+  );
+}
+
+export default function CarsPage() {
+  return (
+    <Suspense>
+      <CarsContent />
+    </Suspense>
   );
 }

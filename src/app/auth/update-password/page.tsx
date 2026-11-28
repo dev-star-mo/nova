@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { Image } from "@/components/ui/Image";
-import { Link } from "react-router-dom";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
 import { Eye, EyeOff, AlertCircle, CheckCircle2 } from "lucide-react";
 import { updatePassword } from "@/lib/auth/laravel-client";
 import { useUserSession } from "@/components/providers/user-session-provider";
@@ -51,16 +51,16 @@ function PasswordField({
 }
 
 function ResetTokenRedirect() {
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const token = searchParams.get("token");
 
   useEffect(() => {
     const dest = token
       ? `/auth/reset-password?token=${encodeURIComponent(token)}`
       : "/auth/reset-password";
-    navigate(dest, { replace: true });
-  }, [navigate, token]);
+    router.replace(dest);
+  }, [router, token]);
 
   return (
     <p className="text-sm font-medium text-slate-400">Redirecting…</p>
@@ -68,7 +68,7 @@ function ResetTokenRedirect() {
 }
 
 function ChangePasswordForm() {
-  const navigate = useNavigate();
+  const router = useRouter();
   const { user, loading } = useUserSession();
   const [oldPassword, setOldPassword] = useState("");
   const [password, setPassword] = useState("");
@@ -124,7 +124,7 @@ function ChangePasswordForm() {
           Sign in to change your password.
         </p>
         <Link
-          to="/auth/login"
+          href="/auth/login"
           className="mt-4 inline-flex rounded-2xl bg-onyx-950 px-6 py-3 text-xs font-black uppercase tracking-[0.2em] text-white hover:bg-brand-600"
         >
           Sign in
@@ -136,7 +136,7 @@ function ChangePasswordForm() {
   return (
     <div className="w-full max-w-md">
       <div className="mb-8 flex flex-col items-center text-center">
-        <Link to="/" className="mb-6 flex items-center gap-3 transition-opacity hover:opacity-80">
+        <Link href="/" className="mb-6 flex items-center gap-3 transition-opacity hover:opacity-80">
           <Image src="/logo.png" alt="NovaDrive Logo" width={48} height={48} className="rounded-xl" />
           <span className="font-display text-xl font-bold tracking-tight text-white">
             NovaDrive <span className="text-brand-600">Car Rentals</span>
@@ -161,7 +161,7 @@ function ChangePasswordForm() {
             <button
               type="button"
               className="mt-2 w-full rounded-2xl bg-onyx-950 py-4 text-xs font-black uppercase tracking-[0.3em] text-white hover:bg-brand-600"
-              onClick={() => navigate("/")}
+              onClick={() => router.push("/")}
             >
               Back to home
             </button>
@@ -209,7 +209,7 @@ function ChangePasswordForm() {
 
             <p className="mt-5 text-center text-xs font-medium text-slate-500">
               Forgot your current password?{" "}
-              <Link to="/auth/reset-password" className="font-semibold text-brand-600 hover:text-brand-700">
+              <Link href="/auth/reset-password" className="font-semibold text-brand-600 hover:text-brand-700">
                 Reset via email
               </Link>
             </p>
@@ -220,8 +220,8 @@ function ChangePasswordForm() {
   );
 }
 
-export default function UpdatePasswordPage() {
-  const [searchParams] = useSearchParams();
+function UpdatePasswordPageContent() {
+  const searchParams = useSearchParams();
   const token = searchParams.get("token");
 
   if (token) {
@@ -229,4 +229,12 @@ export default function UpdatePasswordPage() {
   }
 
   return <ChangePasswordForm />;
+}
+
+export default function UpdatePasswordPage() {
+  return (
+    <Suspense>
+      <UpdatePasswordPageContent />
+    </Suspense>
+  );
 }

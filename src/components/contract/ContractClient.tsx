@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect, useCallback } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import type { Car } from "@/types/database";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -712,7 +712,7 @@ export function ContractClient({
 
           {/* Back navigation link */}
           <Link
-            to="/my-bookings"
+            href="/my-bookings"
             className="block text-center text-sm text-brand-600 hover:underline"
           >
             ← Back to my bookings

@@ -6,7 +6,7 @@
 import { getAccessToken } from "@/lib/auth/token-store";
 
 export const API_BASE_URL = (
-  import.meta.env.VITE_API_URL ?? "http://localhost:8000/api"
+  process.env.NEXT_PUBLIC_API_URL ?? "/api"
 ).replace(/\/$/, "");
 
 export type ApiErrorBody = {
@@ -57,6 +57,12 @@ export async function apiRequest(path: string, options: ApiRequestOptions = {}):
   const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
   if (body != null && !isFormData && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
+  }
+
+  // Always send the Bearer token when we have one; the server decides what needs it.
+  const stored = getAccessToken();
+  if (stored && !auth && !headers.has("Authorization")) {
+    headers.set("Authorization", `Bearer ${stored}`);
   }
 
   if (auth) {

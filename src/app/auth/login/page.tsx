@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Image } from "@/components/ui/Image";
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Eye, EyeOff, AlertCircle } from "lucide-react";
 import {
   isUnverifiedLoginError,
@@ -47,7 +47,7 @@ function PasswordField({
 
 /* ─── Page ───────────────────────────────────────────────────────────────── */
 export default function LoginPage() {
-  const navigate = useNavigate();
+  const router = useRouter();
   const { acceptSession } = useUserSession();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -94,7 +94,7 @@ export default function LoginPage() {
       }
 
       acceptSession(result.data.user);
-      navigate("/");
+      router.push("/");
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -122,7 +122,7 @@ export default function LoginPage() {
     <div className="w-full max-w-md">
       {/* Logo */}
       <div className="mb-8 flex flex-col items-center text-center">
-        <Link to="/" className="mb-6 flex items-center gap-3 transition-opacity hover:opacity-80">
+        <Link href="/" className="mb-6 flex items-center gap-3 transition-opacity hover:opacity-80">
           <Image src="/logo.png" alt="NovaDrive Logo" width={48} height={48} className="rounded-xl" />
           <span className="font-display text-xl font-bold tracking-tight text-white">
             NovaDrive <span className="text-brand-600">Car Rentals</span>
@@ -217,7 +217,7 @@ export default function LoginPage() {
                 Password
               </label>
               <Link
-                to="/auth/reset-password"
+                href="/auth/reset-password"
                 className="text-[10px] font-semibold uppercase tracking-widest text-brand-600 hover:text-brand-700"
               >
                 Forgot password?
@@ -237,7 +237,7 @@ export default function LoginPage() {
 
         <p className="mt-5 text-center text-xs font-medium text-slate-500">
           No account?{" "}
-          <Link to="/" className="font-semibold text-brand-600 hover:text-brand-700">
+          <Link href="/" className="font-semibold text-brand-600 hover:text-brand-700">
             Create one on our home page
           </Link>
         </p>

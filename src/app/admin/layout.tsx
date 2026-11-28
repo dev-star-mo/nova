@@ -1,24 +1,24 @@
 "use client";
 
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useUserSession } from "@/components/providers/user-session-provider";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const navigate = useNavigate();
+  const router = useRouter();
   const { user, profile, loading, isAdmin } = useUserSession();
 
   useEffect(() => {
     if (loading) return;
     if (!user) {
-      navigate("/?auth=required", { replace: true });
+      router.replace("/?auth=required");
       return;
     }
     if (!isAdmin) {
-      navigate("/?denied=admin", { replace: true });
+      router.replace("/?denied=admin");
     }
-  }, [loading, user, isAdmin, navigate]);
+  }, [loading, user, isAdmin, router]);
 
   if (loading || !user || !isAdmin) {
     return null;
@@ -49,7 +49,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <span className="text-[9px] font-medium text-slate-400 uppercase tracking-widest mt-1">Authenticated Officer</span>
             </div>
             <Link
-              to="/"
+              href="/"
               className="rounded-2xl border border-slate-100 bg-slate-50/50 px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:border-onyx-950 hover:text-onyx-950 hover:bg-white transition-all active:scale-95"
             >
               ← Terminate Session

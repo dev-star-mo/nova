@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 Int       @id @default(autoincrement())
+  name               String?
+  email              String    @unique
+  phoneNumber        String?   @map("phone_number")
+  passwordHash       String    @map("password_hash")
+  role               String    @default("user") // user | admin | superadmin
+  isActive           Boolean   @default(true) @map("is_active")
+  emailVerifiedAt    DateTime? @map("email_verified_at")
+  verificationToken  String?   @unique @map("verification_token")
+  resetToken         String?   @map("reset_token")
+  resetTokenExpires  DateTime? @map("reset_token_expires")
+  resetTokenVerified Boolean   @default(false) @map("reset_token_verified")
+  subscribed         Boolean   @default(false)
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Vehicle {
+  id                Int      @id @default(autoincrement())
+  name              String
+  slug              String   @unique
+  make              String
+  model             String
+  year              Int      @default(0)
+  category          String
+  transmission      String
+  fuelType          String   @map("fuel_type")
+  seats             Int
+  engine            Int?
+  maxSpeed          Int?     @map("max_speed")
+  location          String
+  insurance         String   @default("")
+  keylessEntry      Boolean  @default(false) @map("keyless_entry")
+  gps               Boolean  @default(false)
+  rearCamera        Boolean  @default(false) @map("rear_camera")
+  description       String   @default("")
+  dailyRate         Float    @map("daily_rate_per_day")
+  weeklyRate        Float?   @map("weekly_rate_per_day")
+  monthlyRate       Float?   @map("monthly_rate_per_day")
+  featuredImageId   Int?     @map("featured_image_id")
+  featuredThumbnail String   @default("") @map("featured_thumbnail_url")
+  featuredOriginal  String   @default("") @map("featured_original_url")
+  units             Int      @default(1)
+  available         Boolean  @default(true)
+  isActive          Boolean  @default(true) @map("is_active")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  @@map("vehicles")
+}
+
+model Attachment {
+  id             Int      @id @default(autoincrement())
+  name           String?
+  fileName       String?  @map("file_name")
+  mimeType       String?  @map("mime_type")
+  url            String
+  size           Int?
+  attachableType String?  @map("attachable_type")
+  attachableId   String?  @map("attachable_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("attachments")
+}

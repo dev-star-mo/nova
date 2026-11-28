@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Image } from "@/components/ui/Image";
+import Image from "next/image";
 
 type Props = {
   make: string;

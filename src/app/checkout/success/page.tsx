@@ -1,8 +1,12 @@
-import { Link, useSearchParams } from "react-router-dom";
+"use client";
+
+import { Suspense } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { CheckoutSuccessClient } from "@/components/checkout/CheckoutSuccessClient";
 
-export default function CheckoutSuccessPage() {
-  const [params] = useSearchParams();
+function CheckoutSuccessContent() {
+  const params = useSearchParams();
   const reference = params.get("reference") ?? params.get("trxref") ?? "";
 
   if (reference) {
@@ -17,11 +21,19 @@ export default function CheckoutSuccessPage() {
         status under My bookings.
       </p>
       <Link
-        to="/my-bookings"
+        href="/my-bookings"
         className="mt-8 inline-block rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white"
       >
         My bookings
       </Link>
     </div>
+  );
+}
+
+export default function CheckoutSuccessPage() {
+  return (
+    <Suspense>
+      <CheckoutSuccessContent />
+    </Suspense>
   );
 }

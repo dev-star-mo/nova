@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import type { LeaseRequest } from "@/types/database";
 
 const STATUS_CONFIG = {
@@ -20,7 +20,7 @@ export default function MyLeasesPage() {
           <p className="mt-1 text-slate-500">Track the status of your vehicle lease submissions.</p>
         </div>
         <Link
-          to="/lease"
+          href="/lease"
           className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 transition-colors"
         >
           + Submit new
@@ -30,7 +30,7 @@ export default function MyLeasesPage() {
       {(!leases || leases.length === 0) ? (
         <div className="mt-16 text-center">
           <p className="text-slate-500">You haven&apos;t submitted any lease requests yet.</p>
-          <Link to="/lease" className="mt-4 inline-block text-sm font-semibold text-brand-600 hover:underline">
+          <Link href="/lease" className="mt-4 inline-block text-sm font-semibold text-brand-600 hover:underline">
             Lease your car with NovaDrive →
           </Link>
         </div>

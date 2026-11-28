@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { useUserSession } from "@/components/providers/user-session-provider";
 
 export function UserMenu() {
@@ -40,7 +40,7 @@ export function UserMenu() {
           </div>
           {isAdmin && (
             <Link
-              to="/admin"
+              href="/admin"
               className="block px-3 py-2 text-sm text-amber-800 hover:bg-amber-50"
               onClick={() => setOpen(false)}
             >
@@ -48,21 +48,21 @@ export function UserMenu() {
             </Link>
           )}
           <Link
-            to="/my-bookings"
+            href="/my-bookings"
             className="block px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
             onClick={() => setOpen(false)}
           >
             My bookings
           </Link>
           <Link
-            to="/my-leases"
+            href="/my-leases"
             className="block px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
             onClick={() => setOpen(false)}
           >
             My lease requests
           </Link>
           <Link
-            to="/auth/update-password"
+            href="/auth/update-password"
             className="block px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
             onClick={() => setOpen(false)}
           >

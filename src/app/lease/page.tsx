@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Image } from "@/components/ui/Image";
+import Image from "next/image";
 import {
   Plus,
   Trash2,

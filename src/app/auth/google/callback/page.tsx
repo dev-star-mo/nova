@@ -1,18 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { Image } from "@/components/ui/Image";
-import { Link } from "react-router-dom";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
 import { AlertCircle } from "lucide-react";
 import { exchangeGoogleAuthCode } from "@/lib/auth/laravel-client";
 import { useUserSession } from "@/components/providers/user-session-provider";
 
 const GOOGLE_OAUTH_ROLE = "customer";
 
-export default function GoogleCallbackPage() {
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+function GoogleCallbackPageContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const { acceptSession } = useUserSession();
   const [error, setError] = useState<string | null>(null);
   const hasRun = useRef(false);
@@ -42,16 +42,16 @@ export default function GoogleCallbackPage() {
       }
 
       acceptSession(result.data.user);
-      navigate("/", { replace: true });
+      router.replace("/");
     };
 
     void complete();
-  }, [searchParams, acceptSession, navigate]);
+  }, [searchParams, acceptSession, router]);
 
   return (
     <div className="w-full max-w-md">
       <div className="mb-8 flex flex-col items-center text-center">
-        <Link to="/" className="mb-6 flex items-center gap-3 transition-opacity hover:opacity-80">
+        <Link href="/" className="mb-6 flex items-center gap-3 transition-opacity hover:opacity-80">
           <Image src="/logo.png" alt="NovaDrive Logo" width={48} height={48} className="rounded-xl" />
           <span className="font-display text-xl font-bold tracking-tight text-white">
             NovaDrive <span className="text-brand-600">Car Rentals</span>
@@ -66,7 +66,7 @@ export default function GoogleCallbackPage() {
             <h1 className="font-display text-xl font-bold text-slate-900">Google sign-in failed</h1>
             <p className="text-sm leading-relaxed text-slate-600">{error}</p>
             <Link
-              to="/auth/login"
+              href="/auth/login"
               className="mt-2 inline-flex w-full items-center justify-center rounded-2xl bg-onyx-950 px-6 py-3 text-xs font-black uppercase tracking-[0.2em] text-white hover:bg-brand-600"
             >
               Back to sign in
@@ -80,5 +80,13 @@ export default function GoogleCallbackPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function GoogleCallbackPage() {
+  return (
+    <Suspense>
+      <GoogleCallbackPageContent />
+    </Suspense>
   );
 }

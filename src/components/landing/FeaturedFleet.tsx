@@ -1,7 +1,7 @@
 "use client";
 
-import { Image } from "@/components/ui/Image";
-import { Link } from "react-router-dom";
+import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Fuel, Gauge, Users, Zap } from "lucide-react";
@@ -72,7 +72,7 @@ export function FeaturedFleet() {
             {loading ? "Loading vehicles…" : loadError ?? "No featured vehicles yet."}
           </p>
           <Link
-            to="/cars"
+            href="/cars"
             className="mt-8 inline-block rounded-full bg-brand-600 px-8 py-4 text-sm font-semibold text-white transition-opacity hover:opacity-90"
           >
             Browse All Cars
@@ -258,7 +258,7 @@ export function FeaturedFleet() {
 
         <div className="mt-16 flex justify-center">
           <Link
-            to="/cars"
+            href="/cars"
             className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-onyx-900 transition-colors hover:text-brand-600"
           >
             Explore Complete Fleet

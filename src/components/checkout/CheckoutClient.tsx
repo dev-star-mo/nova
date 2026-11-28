@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { computeRentalTotal } from "@/lib/pricing";
 import type { Car } from "@/types/database";
 import { LocationPickerInput } from "@/components/ui/LocationPickerInput";
@@ -375,7 +375,7 @@ export function CheckoutClient({
         )}
 
         <Link
-          to="/my-bookings"
+          href="/my-bookings"
           className="mt-4 block text-center text-sm text-brand-600 hover:underline"
         >
           View my bookings

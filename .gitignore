@@ -5,8 +5,7 @@
 .env.test.local
 .env.production.local
 
-# ─── Vite ────────────────────────────────────────────────────────────────────
-dist/
+# ─── Next.js ─────────────────────────────────────────────────────────────────
 .next/
 out/
 
@@ -36,3 +35,6 @@ public_data.sql
 NovaDrive_Developer_Handover.pdf
 NovaDrive_Developer_Handover.docx
 HANDOVER.md
+
+# Uploaded files
+/uploads/

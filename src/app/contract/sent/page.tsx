@@ -1,7 +1,10 @@
-import { useSearchParams } from "react-router-dom";
+"use client";
 
-export default function SentPage() {
-  const [params] = useSearchParams();
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+
+function SentContent() {
+  const params = useSearchParams();
   const bookingId = params.get("booking");
   const booking = bookingId
     ? { id: bookingId, email: null as string | null }
@@ -64,10 +67,18 @@ export default function SentPage() {
               </ul>
             </div>
 
-            <a href={`mailto:${import.meta.env.VITE_SUPPORT_EMAIL ?? "support@company.com"}`} className="mt-6 block text-center text-sm font-medium text-brand-600 hover:underline">Contact support</a>
+            <a href={`mailto:${process.env.SUPPORT_EMAIL ?? "support@company.com"}`} className="mt-6 block text-center text-sm font-medium text-brand-600 hover:underline">Contact support</a>
           </div>
         )}
       </div>
     </main>
+  );
+}
+
+export default function SentPage() {
+  return (
+    <Suspense>
+      <SentContent />
+    </Suspense>
   );
 }

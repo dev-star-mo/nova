@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useSearchParams } from "react-router-dom";
-import { Image } from "@/components/ui/Image";
-import { Link } from "react-router-dom";
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
 import { Eye, EyeOff, KeyRound, AlertCircle, Mail } from "lucide-react";
 import {
   generateForgotPasswordToken,
@@ -57,8 +57,8 @@ function PasswordField({
 }
 
 /* ─── Page ───────────────────────────────────────────────────────────────── */
-export default function ResetPasswordPage() {
-  const [searchParams] = useSearchParams();
+function ResetPasswordPageContent() {
+  const searchParams = useSearchParams();
   const token = searchParams.get("token");
   const emailFromLink = searchParams.get("email") ?? "";
 
@@ -182,7 +182,7 @@ export default function ResetPasswordPage() {
     <div className="w-full max-w-md">
       {/* Logo */}
       <div className="mb-8 flex flex-col items-center text-center">
-        <Link to="/" className="mb-6 flex items-center gap-3 transition-opacity hover:opacity-80">
+        <Link href="/" className="mb-6 flex items-center gap-3 transition-opacity hover:opacity-80">
           <Image src="/logo.png" alt="NovaDrive Logo" width={48} height={48} className="rounded-xl" />
           <span className="font-display text-xl font-bold tracking-tight text-white">
             NovaDrive <span className="text-brand-600">Car Rentals</span>
@@ -256,7 +256,7 @@ export default function ResetPasswordPage() {
             </form>
 
             <p className="text-center text-xs font-medium text-slate-500">
-              <Link to="/auth/login" className="text-brand-600 transition-colors hover:text-brand-500">
+              <Link href="/auth/login" className="text-brand-600 transition-colors hover:text-brand-500">
                 Back to sign in
               </Link>
             </p>
@@ -312,7 +312,7 @@ export default function ResetPasswordPage() {
             </button>
 
             <p className="text-center text-xs font-medium text-slate-500">
-              <Link to="/" className="text-brand-600 transition-colors hover:text-brand-500">
+              <Link href="/" className="text-brand-600 transition-colors hover:text-brand-500">
                 Cancel and return home
               </Link>
             </p>
@@ -370,7 +370,7 @@ export default function ResetPasswordPage() {
                 Try again
               </button>
               <Link
-                to="/auth/login"
+                href="/auth/login"
                 className="inline-flex w-full items-center justify-center rounded-2xl border border-slate-200 px-6 py-3 text-xs font-black uppercase tracking-[0.2em] text-slate-700 transition-colors hover:bg-slate-50"
               >
                 Go to sign in
@@ -416,5 +416,13 @@ function CrossSVG() {
       <line x1="18" y1="6" x2="6" y2="18" />
       <line x1="6" y1="6" x2="18" y2="18" />
     </svg>
+  );
+}
+
+export default function ResetPasswordPage() {
+  return (
+    <Suspense>
+      <ResetPasswordPageContent />
+    </Suspense>
   );
 }

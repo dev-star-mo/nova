@@ -1,7 +1,7 @@
 "use client";
 
-import { Image } from "@/components/ui/Image";
-import { Link } from "react-router-dom";
+import Image from "next/image";
+import Link from "next/link";
 import { useMemo, useState, useEffect } from "react";
 import {
   Search,
@@ -327,7 +327,7 @@ export function CarListing({
                             </span>
                           </button>
                           <Link
-                            to={`/cars/${car.id}`}
+                            href={`/cars/${car.id}`}
                             className="flex-1 rounded-2xl border-2 border-slate-100 bg-white py-4 text-center text-[10px] font-extrabold uppercase tracking-widest text-onyx-950 hover:border-brand-600 hover:text-brand-600 transition-all duration-300"
                           >
                             Details

@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle, AlertCircle, X } from "lucide-react";
 
 type BannerState = "verified" | "link_expired" | null;
 
 export function VerifiedBanner() {
-  const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
+  const searchParams = useSearchParams();
+  const router = useRouter();
   const [state, setState] = useState<BannerState>(null);
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export function VerifiedBanner() {
     }
 
     if (changed) {
-      navigate(url.pathname + (url.search || ""), { replace: true });
+      router.replace(url.pathname + (url.search || ""), { scroll: false });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

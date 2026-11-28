@@ -3,35 +3,40 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
     "lint": "eslint .",
     "postinstall": "node node_modules/typescript/lib/tsc.js -p node_modules/boldsign/tsconfig.json"
   },
   "dependencies": {
+    "@prisma/client": "^6.19.3",
     "@types/leaflet": "^1.9.22",
+    "bcryptjs": "^3.0.3",
     "boldsign": "^3.3.0",
     "date-fns": "^4.1.0",
     "framer-motion": "^12.40.0",
+    "jose": "^6.2.18",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.17.0",
+    "next": "^16.2.4",
     "react": "^19.2.5",
-    "react-dom": "^19.2.5",
-    "react-router-dom": "^7.9.4"
+    "react-dom": "^19.2.5"
   },
   "overrides": {
     "postcss": "^8.5.10"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
+    "@netlify/plugin-nextjs": "^5.15.11",
     "@types/node": "^22.10.5",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
-    "@vitejs/plugin-react": "^5.0.4",
     "eslint": "^9.18.0",
+    "eslint-config-next": "^15.2.4",
     "postcss": "^8.5.10",
+    "prisma": "^6.19.3",
     "tailwindcss": "^3.4.17",
-    "typescript": "^5.7.2",
-    "vite": "^7.1.9"
+    "typescript": "^5.7.2"
   }
 }

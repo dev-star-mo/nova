@@ -1,5 +1,5 @@
-import { Navigate } from "react-router-dom";
+import { redirect } from "next/navigation";
 
 export default function ContractPage() {
-  return <Navigate to="/cars" replace />;
+  redirect("/cars");
 }

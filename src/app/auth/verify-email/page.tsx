@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { Image } from "@/components/ui/Image";
-import { Link } from "react-router-dom";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
 import { verifyEmail } from "@/lib/auth/laravel-client";
 
 type Status = "pending" | "success" | "failed";
 
-export default function VerifyEmailPage() {
-  const [searchParams] = useSearchParams();
+function VerifyEmailPageContent() {
+  const searchParams = useSearchParams();
   const token = searchParams.get("token");
 
   const [status, setStatus] = useState<Status>("pending");
@@ -72,7 +72,7 @@ export default function VerifyEmailPage() {
     <div className="w-full max-w-md">
       {/* Logo */}
       <div className="mb-8 flex flex-col items-center text-center">
-        <Link to="/" className="mb-6 flex items-center gap-3 transition-opacity hover:opacity-80">
+        <Link href="/" className="mb-6 flex items-center gap-3 transition-opacity hover:opacity-80">
           <Image src="/logo.png" alt="NovaDrive Logo" width={48} height={48} className="rounded-xl" />
           <span className="font-display text-xl font-bold tracking-tight text-white">
             NovaDrive <span className="text-brand-600">Car Rentals</span>
@@ -135,7 +135,7 @@ export default function VerifyEmailPage() {
             </p>
             <div className="mt-2 flex flex-col gap-2 w-full">
               <Link
-                to="/auth/login"
+                href="/auth/login"
                 className="inline-flex w-full items-center justify-center rounded-2xl bg-slate-900 px-6 py-3 text-xs font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand-600"
               >
                 Go to sign in
@@ -181,5 +181,13 @@ function CrossSVG() {
       <line x1="18" y1="6" x2="6" y2="18" />
       <line x1="6" y1="6" x2="18" y2="18" />
     </svg>
+  );
+}
+
+export default function VerifyEmailPage() {
+  return (
+    <Suspense>
+      <VerifyEmailPageContent />
+    </Suspense>
   );
 }

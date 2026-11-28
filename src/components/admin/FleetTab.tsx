@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Image } from "@/components/ui/Image";
+import Image from "next/image";
 import {
   PlusCircle,
   Edit3,
@@ -131,32 +131,7 @@ export function FleetTab({ initialCars, onAddCar }: Props) {
     if (!car) return;
     setRefreshing(id);
     setErr(null);
-    const result = await fetchVehicle(id, {
-      name: `${car.make} ${car.model}`,
-      slug: car.slug ?? "",
-      make: car.make,
-      model: car.model,
-      category: car.category ?? "",
-      transmission: car.transmission,
-      fuel_type: car.fuel_type,
-      seats: car.seats,
-      engine: null,
-      max_speed: null,
-      location: car.location,
-      insurance: "",
-      keyless_entry: false,
-      gps: false,
-      rear_camera: false,
-      description: car.description ?? "",
-      daily_rate_per_day: car.price_per_day,
-      weekly_rate_per_day: car.price_per_week,
-      monthly_rate_per_day: car.price_per_month,
-      featured_image: {},
-      gallery: [],
-      units: car.units_available,
-      available: car.available,
-      is_active: activeMap[id] ?? true,
-    });
+    const result = await fetchVehicle(id);
     setRefreshing(null);
     if (!result.ok) { setErr(result.error); return; }
     setCars((prev) => prev.map((c) => (c.id === id ? result.vehicle : c)));
@@ -269,11 +244,22 @@ export function FleetTab({ initialCars, onAddCar }: Props) {
     setCars((prev) => prev.filter((c) => c.id !== id));
   };
 
-  const uploadImage = async (id: string) => {
+  const uploadImage = (id: string) => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/jpeg,image/png,image/webp,image/gif";
+    input.onchange = () => {
+      const file = input.files?.[0];
+      if (file) void sendImage(id, file);
+    };
+    input.click();
+  };
+
+  const sendImage = async (id: string, file: File) => {
     setUploading(id);
     setErr(null);
 
-    const result = await createAttachment();
+    const result = await createAttachment(file, { type: "Vehicle", id });
     setUploading(null);
 
     if (!result.ok) { setErr(result.error); return; }
