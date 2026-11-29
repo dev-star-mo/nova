@@ -15,6 +15,10 @@ export async function sendMail(opts: MailOptions): Promise<boolean> {
   }
 
   if (!brevoKey) {
+    if (process.env.NODE_ENV === "production") {
+      console.error("Email not sent: BREVO_API_KEY is not set in this environment.");
+      return false;
+    }
     // In non-production/dev environments we still log the email so it's easy to copy
     console.warn("BREVO_API_KEY not set — logging email instead of sending.");
     console.log("--- EMAIL (logged) ---");

@@ -4,7 +4,7 @@ import { prisma } from "@/lib/server/db";
 /** Reports which required settings are present (never their values) and whether the database answers. */
 export async function GET() {
   const env = Object.fromEntries(
-    ["DATABASE_URL", "JWT_SECRET", "NEXT_PUBLIC_SITE_URL", "BREVO_API_KEY", "CLOUDINARY_CLOUD_NAME", "CLOUDINARY_API_KEY", "CLOUDINARY_API_SECRET"].map(
+    ["DATABASE_URL", "JWT_SECRET", "NEXT_PUBLIC_SITE_URL", "BREVO_API_KEY", "SUPPORT_EMAIL", "CLOUDINARY_CLOUD_NAME", "CLOUDINARY_API_KEY", "CLOUDINARY_API_SECRET"].map(
       (k) => [k, Boolean(process.env[k])]
     )
   );
