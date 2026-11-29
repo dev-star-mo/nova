@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/server/db";
-import { fail, json, readJson, requireAdmin, userJson, safe } from "@/lib/server/http";
+import { fail, isUniqueViolation, json, readJson, requireAdmin, userJson, safe } from "@/lib/server/http";
 import { newToken, normalizeEmail, sendVerificationEmail, validEmail } from "@/lib/server/auth";
 
 export const GET = safe(async (req: Request) => {
@@ -22,15 +22,21 @@ export const POST = safe(async (req: Request) => {
   if (await prisma.user.findUnique({ where: { email } })) return fail("The email has already been taken.", 422);
 
   const token = newToken();
-  const user = await prisma.user.create({
-    data: {
-      name,
-      email,
-      // Random password; the user sets their own through "forgot password".
-      passwordHash: await bcrypt.hash(newToken(), 10),
-      verificationToken: token,
-    },
-  });
+  const user = await prisma.user
+    .create({
+      data: {
+        name,
+        email,
+        // Random password; the user sets their own through "forgot password".
+        passwordHash: await bcrypt.hash(newToken(), 10),
+        verificationToken: token,
+      },
+    })
+    .catch((err) => {
+      if (isUniqueViolation(err)) return null;
+      throw err;
+    });
+  if (!user) return fail("The email has already been taken.", 422);
   await sendVerificationEmail(user, token);
   return json({ message: "User created successfully.", user: userJson(user) }, 201);
 });

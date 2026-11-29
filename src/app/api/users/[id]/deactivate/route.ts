@@ -10,6 +10,8 @@ export const PATCH = safe(async (req: Request, ctx: { params: Promise<{ id: stri
         ? "You cannot deactivate your own account."
         : target.role === "superadmin"
           ? "A super admin cannot be deactivated."
-          : null,
+          : target.role === "admin" && actor.role !== "superadmin"
+            ? "Only a super admin can deactivate an admin."
+            : null,
   });
 });

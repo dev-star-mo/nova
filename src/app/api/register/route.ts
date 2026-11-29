@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/server/db";
-import { authUserJson, fail, json, readJson, safe } from "@/lib/server/http";
+import { authUserJson, fail, isUniqueViolation, json, readJson, safe } from "@/lib/server/http";
 import { newToken, normalizeEmail, sendVerificationEmail, validEmail } from "@/lib/server/auth";
 
 export const POST = safe(async (req: Request) => {
@@ -17,17 +17,31 @@ export const POST = safe(async (req: Request) => {
 
   const bootstrapAdmin = process.env.SUPERADMIN_EMAIL?.trim().toLowerCase();
   const token = newToken();
-  const user = await prisma.user.create({
-    data: {
-      name,
-      email,
-      passwordHash: await bcrypt.hash(password, 10),
-      role: bootstrapAdmin && bootstrapAdmin === email ? "superadmin" : "user",
-      verificationToken: token,
-      subscribed: Boolean(b.subscribe_to_newsletter),
-    },
-  });
-  await sendVerificationEmail(user, token);
+  const user = await prisma.user
+    .create({
+      data: {
+        name,
+        email,
+        passwordHash: await bcrypt.hash(password, 10),
+        role: bootstrapAdmin && bootstrapAdmin === email ? "superadmin" : "user",
+        verificationToken: token,
+        subscribed: Boolean(b.subscribe_to_newsletter),
+      },
+    })
+    .catch((err) => {
+      if (isUniqueViolation(err)) return null;
+      throw err;
+    });
+  if (!user) return fail("The email has already been taken.", 422);
+  const sent = await sendVerificationEmail(user, token);
 
-  return json({ message: "Registration successful. Please verify your email.", user: authUserJson(user) }, 201);
+  return json(
+    {
+      message: sent
+        ? "Registration successful. Please verify your email."
+        : "Account created, but we could not send the verification email. Use \"Resend verification\" to try again.",
+      user: authUserJson(user),
+    },
+    201
+  );
 });

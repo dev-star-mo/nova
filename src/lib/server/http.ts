@@ -129,6 +129,10 @@ function describeError(err: unknown): string {
  * and returned as JSON `{ message }` instead of an empty 500.
  * Details are only included in the response when EXPOSE_ERRORS=true.
  */
+export function isUniqueViolation(err: unknown): boolean {
+  return (err as { code?: string } | null)?.code === "P2002";
+}
+
 export function safe<A extends unknown[]>(handler: (...args: A) => Promise<Response>) {
   return async (...args: A): Promise<Response> => {
     try {

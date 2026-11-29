@@ -9,6 +9,11 @@ export async function sendMail(opts: MailOptions): Promise<boolean> {
   const brevoKey = process.env.BREVO_API_KEY;
   const sender = { email: process.env.SUPPORT_EMAIL ?? "no-reply@example.com", name: process.env.SUPPORT_NAME ?? "Support" };
 
+  if (brevoKey && !process.env.SUPPORT_EMAIL) {
+    console.error("Email not sent: SUPPORT_EMAIL must be set to a sender address verified in Brevo.");
+    return false;
+  }
+
   if (!brevoKey) {
     // In non-production/dev environments we still log the email so it's easy to copy
     console.warn("BREVO_API_KEY not set — logging email instead of sending.");
@@ -18,7 +23,7 @@ export async function sendMail(opts: MailOptions): Promise<boolean> {
     console.log("Subject:", opts.subject);
     console.log("HTML:", opts.html);
     console.log("--- END EMAIL ---");
-    return true;
+    return false; // nothing was actually delivered
   }
 
   const payload = {
