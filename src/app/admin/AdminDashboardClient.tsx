@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BarChart3,
   Car as CarIcon,
@@ -27,6 +27,7 @@ import { UsersTab } from "@/components/admin/UsersTab";
 import { AdminsTab } from "@/components/admin/AdminsTab";
 import { SuperAdminsTab } from "@/components/admin/SuperAdminsTab";
 import { AddCarModal } from "@/components/admin/AddCarModal";
+import { fetchVehiclesIndex } from "@/lib/auth/laravel-client";
 
 type Props = {
   bookings: BookingWithCar[];
@@ -65,6 +66,20 @@ export default function AdminDashboardClient({ bookings, cars: initialCars, leas
   const [reviews] = useState<Review[]>(initialReviews);
   const [vehicleMessage, setVehicleMessage] = useState<string | null>(null);
   const [showAddCar, setShowAddCar] = useState(false);
+  const [carsLoaded, setCarsLoaded] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchVehiclesIndex().then((result) => {
+      if (cancelled) return;
+      if (result.ok) setCars(result.vehicles);
+      else setVehicleMessage(result.error);
+      setCarsLoaded(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const paidCount = bookings.filter((b) => b.status === "paid").length;
   const revenue = bookings
@@ -174,6 +189,7 @@ export default function AdminDashboardClient({ bookings, cars: initialCars, leas
               <p className="mb-4 text-sm font-medium text-emerald-600">{vehicleMessage}</p>
             ) : null}
             <FleetTab
+              key={`${carsLoaded}-${cars.length}`}
               initialCars={cars}
               onAddCar={() => setShowAddCar(true)}
             />

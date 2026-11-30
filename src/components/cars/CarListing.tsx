@@ -46,7 +46,7 @@ export function CarListing({
   initialFrom = "",
   initialTo = "",
 }: Props) {
-  const [cars] = useState(initialCars);
+  const cars = initialCars;
   const [q, setQ] = useState(initialQuery);
   const [location, setLocation] = useState(initialLocation);
   const [transmission, setTransmission] = useState("");
