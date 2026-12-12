@@ -59,12 +59,9 @@ export default function CarDetailPage() {
             <h1 className="font-display text-3xl font-bold text-ink">
               {vehicle.make} {vehicle.model}
             </h1>
-            <p className="mt-1 text-slate-500">{vehicle.name}</p>
             <p className="mt-1 text-slate-500">{vehicle.location}</p>
             <p className="mt-4 text-slate-600">{vehicle.description}</p>
             <dl className="mt-8 space-y-2 rounded-xl bg-slate-50 p-4 text-sm">
-              <Row label="Slug" value={vehicle.slug ?? ""} />
-              <Row label="Category" value={vehicle.category ?? ""} />
               <Row label="Per day" value={`$ ${Number(vehicle.price_per_day).toLocaleString()}`} />
               {vehicle.price_per_week != null ? (
                 <Row label="Per week" value={`$ ${Number(vehicle.price_per_week).toLocaleString()}`} />
@@ -79,9 +76,7 @@ export default function CarDetailPage() {
               <Row label="Keyless entry" value={vehicle.keyless_entry ? "Yes" : "No"} />
               <Row label="GPS" value={vehicle.gps ? "Yes" : "No"} />
               <Row label="Rear camera" value={vehicle.rear_camera ? "Yes" : "No"} />
-              <Row label="Units" value={String(vehicle.units_available)} />
               <Row label="Available" value={vehicle.available ? "Yes" : "No"} />
-              <Row label="Active" value={vehicle.is_active ? "Yes" : "No"} />
             </dl>
             <CarDetailActions car={vehicle} />
           </div>

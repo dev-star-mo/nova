@@ -1,10 +1,11 @@
-import type { Vehicle } from "@prisma/client";
+import type { Attachment, Vehicle } from "@prisma/client";
 import { fail } from "@/lib/server/http";
+import { attachmentJson } from "@/lib/server/attachments";
 
 export const CATEGORIES = ["small_car", "mid_sized_car", "suv", "luxury", "corporate_group"];
 
 /** Full record shape (create / update / show / activate / deactivate). */
-export function vehicleJson(v: Vehicle, alwaysFeatured = false) {
+export function vehicleJson(v: Vehicle, alwaysFeatured = false, gallery: Attachment[] = []) {
   const hasImage = alwaysFeatured || Boolean(v.featuredThumbnail || v.featuredOriginal);
   return {
     id: v.id,
@@ -31,7 +32,7 @@ export function vehicleJson(v: Vehicle, alwaysFeatured = false) {
     featured_image: hasImage
       ? { id: v.featuredImageId, thumbnail_url: v.featuredThumbnail, original_image_url: v.featuredOriginal }
       : {},
-    gallery: [],
+    gallery: gallery.map(attachmentJson),
     units: v.units,
     available: v.available,
     is_active: v.isActive,

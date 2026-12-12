@@ -7,7 +7,11 @@ export const GET = safe(async (_req: Request, ctx: RouteCtx) => {
   if (id == null) return fail("Vehicle not found.", 404);
   const vehicle = await prisma.vehicle.findUnique({ where: { id } });
   if (!vehicle) return fail("Vehicle not found.", 404);
-  return json({ vehicle: vehicleJson(vehicle) });
+  const gallery = await prisma.attachment.findMany({
+    where: { attachableType: "Vehicle", attachableId: String(id) },
+    orderBy: { id: "asc" },
+  });
+  return json({ vehicle: vehicleJson(vehicle, false, gallery) });
 });
 
 export const PUT = safe(async (req: Request, ctx: RouteCtx) => {
