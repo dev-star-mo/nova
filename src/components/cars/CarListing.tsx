@@ -188,10 +188,10 @@ export function CarListing({
             </select>
           </div>
           <div className="relative">
-            <span className="absolute left-3.5 top-3.5 text-sm font-bold text-brand-600">$</span>
+            <span className="absolute left-3.5 top-3.5 text-sm font-bold text-brand-600">KES</span>
             <input
               type="number"
-              className="w-full rounded-2xl bg-onyx-900 border border-onyx-800 px-12 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-600 transition-all"
+              className="w-full rounded-2xl bg-onyx-900 border border-onyx-800 pl-16 pr-4 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-600 transition-all"
               placeholder="Max Price"
               value={maxPrice}
               onChange={(e) => setMaxPrice(e.target.value === "" ? "" : Number(e.target.value))}
@@ -284,7 +284,7 @@ export function CarListing({
                             </h3>
                           </div>
                           <div className="text-right">
-                            <div className="text-2xl font-bold text-onyx-950">$ {Number(car.price_per_day).toLocaleString()}</div>
+                            <div className="text-2xl font-bold text-onyx-950">KES {Number(car.price_per_day).toLocaleString()}</div>
                             <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Per Day</div>
                           </div>
                         </div>

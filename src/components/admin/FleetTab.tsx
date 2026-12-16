@@ -670,7 +670,7 @@ export function FleetTab({ initialCars, onAddCar }: Props) {
 
                     <div className="flex items-baseline gap-1 mb-6">
                       <span className="text-xs font-medium text-slate-400 uppercase tracking-widest">Pricing</span>
-                      <span className="text-xl font-bold text-onyx-950 px-2">$ {Number(car.price_per_day).toLocaleString()}</span>
+                      <span className="text-xl font-bold text-onyx-950 px-2">KES {Number(car.price_per_day).toLocaleString()}</span>
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">/ 24H</span>
                     </div>
 

@@ -197,7 +197,7 @@ export function FeaturedFleet() {
                       <div>
                         <p className="text-xs font-medium text-muted uppercase tracking-wider">Per Day</p>
                         <p className="text-2xl font-bold text-onyx-900">
-                          $ <span className="text-brand-600">{Number(car.price_per_day).toLocaleString()}</span>
+                          KES <span className="text-brand-600">{Number(car.price_per_day).toLocaleString()}</span>
                         </p>
                       </div>
                       <div className="flex gap-2">
@@ -330,7 +330,7 @@ export function FeaturedFleet() {
                       <div>
                         <p className="text-xs font-medium text-muted uppercase tracking-wider">Starting at</p>
                         <p className="text-3xl font-bold text-onyx-900">
-                          $ {Number(detail.price_per_day).toLocaleString()}
+                          KES {Number(detail.price_per_day).toLocaleString()}
                         </p>
                       </div>
                       <button

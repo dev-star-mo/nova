@@ -231,7 +231,7 @@ export function MessagesTab({ bookings }: Props) {
                         <p className="text-[9px] font-bold uppercase tracking-widest text-slate-500">Status & Liquidity</p>
                         <div className="flex items-baseline justify-between mt-1">
                           <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400">{booking.status}</span>
-                          <span className="text-xs font-bold text-brand-600">$ {Number(booking.total_amount).toLocaleString('en-US')}</span>
+                          <span className="text-xs font-bold text-brand-600">KES {Number(booking.total_amount).toLocaleString('en-US')}</span>
                         </div>
                       </div>
                     </div>

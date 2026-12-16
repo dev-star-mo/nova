@@ -134,7 +134,7 @@ export default function AdminDashboardClient({ bookings, cars: initialCars, leas
           />
           <StatCard
             label="Revenue"
-            value={`$ ${revenue.toLocaleString('en-US')}`}
+            value={`KES ${revenue.toLocaleString('en-US')}`}
             icon={Wallet}
             variant="gold"
           />

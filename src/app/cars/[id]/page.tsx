@@ -62,12 +62,12 @@ export default function CarDetailPage() {
             <p className="mt-1 text-slate-500">{vehicle.location}</p>
             <p className="mt-4 text-slate-600">{vehicle.description}</p>
             <dl className="mt-8 space-y-2 rounded-xl bg-slate-50 p-4 text-sm">
-              <Row label="Per day" value={`$ ${Number(vehicle.price_per_day).toLocaleString()}`} />
+              <Row label="Per day" value={`KES ${Number(vehicle.price_per_day).toLocaleString()}`} />
               {vehicle.price_per_week != null ? (
-                <Row label="Per week" value={`$ ${Number(vehicle.price_per_week).toLocaleString()}`} />
+                <Row label="Per week" value={`KES ${Number(vehicle.price_per_week).toLocaleString()}`} />
               ) : null}
               {vehicle.price_per_month != null ? (
-                <Row label="Per month" value={`$ ${Number(vehicle.price_per_month).toLocaleString()}`} />
+                <Row label="Per month" value={`KES ${Number(vehicle.price_per_month).toLocaleString()}`} />
               ) : null}
               <Row label="Seats / transmission / fuel" value={`${vehicle.seats} · ${vehicle.transmission} · ${vehicle.fuel_type}`} />
               <Row label="Engine" value={vehicle.engine == null ? "" : String(vehicle.engine)} />
